@@ -501,6 +501,201 @@
     .tab-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 9.5px; font-weight: 800; cursor: pointer; padding: 5px 12px; border-radius: 11px; transition: 0.15s; }
     .tab-btn.active { color: var(--emerald); background: var(--emerald-glow); }
     .tab-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
+    /* =========================================================
+       MINTTAGS VISUAL REFRESH 01
+       CSS-only layer: preserves existing DOM, handlers and API.
+       ========================================================= */
+    :root {
+      --mt-emerald-hi: #34d399;
+      --mt-emerald-deep: #047857;
+      --mt-gold-hi: #fbbf24;
+      --mt-glass: rgba(15, 23, 35, .88);
+      --mt-line: rgba(148, 163, 184, .14);
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse at 50% -12%, rgba(16,185,129,.15), transparent 48%),
+        radial-gradient(ellipse at 100% 30%, rgba(36,161,222,.045), transparent 38%);
+    }
+
+    .topbar {
+      background: rgba(8, 13, 20, .94);
+      border-bottom-color: rgba(52,211,153,.13);
+    }
+    .top-pill {
+      border-color: rgba(148,163,184,.16);
+      background: linear-gradient(180deg, rgba(30,41,59,.72), rgba(15,23,35,.9));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .stars-pill {
+      border-color: rgba(251,191,36,.38);
+      background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(120,53,15,.10));
+    }
+
+    .card-box, .stage-card, .sheet-item, .country-tile, .picker-card-row {
+      border-color: rgba(148,163,184,.14);
+      background-image: linear-gradient(145deg, rgba(255,255,255,.035), transparent 52%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    .card-box {
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .stage-card {
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+
+    .tool-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 17px;
+      border-color: rgba(148,163,184,.16);
+      background: linear-gradient(150deg, rgba(27,39,54,.96), rgba(12,18,28,.98));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 5px 16px rgba(0,0,0,.12);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .tool-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52,211,153,.35), transparent);
+      pointer-events: none;
+    }
+    .tool-tile:active { transform: scale(.975); }
+    .tool-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(52,211,153,.22);
+      background: linear-gradient(145deg, rgba(16,185,129,.18), rgba(6,12,20,.96)) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 5px 14px rgba(0,0,0,.20);
+    }
+    .tool-ico svg {
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 5px rgba(16,185,129,.16));
+    }
+    .tool-tile span { letter-spacing: .12px; }
+
+    .banner-card {
+      border-radius: 16px;
+      border-color: rgba(148,163,184,.16);
+      background-image: linear-gradient(110deg, rgba(255,255,255,.035), transparent 65%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .banner-luck {
+      background-image: linear-gradient(105deg, rgba(245,158,11,.17), rgba(17,22,34,.96) 68%);
+      border-color: rgba(245,158,11,.32);
+    }
+    .banner-merch {
+      background-image: linear-gradient(105deg, rgba(16,185,129,.17), rgba(17,22,34,.96) 68%);
+      border-color: rgba(16,185,129,.30);
+    }
+
+    .q-pill {
+      border-color: rgba(148,163,184,.16);
+      background: linear-gradient(180deg, rgba(30,41,59,.65), rgba(17,22,34,.95));
+      min-height: 34px;
+    }
+    .q-pill.active {
+      border-color: rgba(52,211,153,.65);
+      box-shadow: inset 0 0 0 1px rgba(52,211,153,.12), 0 0 14px rgba(16,185,129,.09);
+    }
+
+    .btn-spin-main {
+      border-radius: 14px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 48%, #047857 100%);
+      color: #03150e;
+      box-shadow: 0 5px 16px rgba(16,185,129,.20), inset 0 1px 0 rgba(255,255,255,.25);
+      letter-spacing: .25px;
+    }
+    .btn-em, .btn-gold-top, .btn-cyan, .btn-ghost {
+      border-radius: 11px;
+      transition: transform .14s ease, filter .14s ease, border-color .14s ease;
+    }
+    .btn-em { box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+    .btn-gold-top { box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
+    .btn-spin-main:focus-visible, .btn-em:focus-visible, .btn-gold-top:focus-visible,
+    .btn-cyan:focus-visible, .btn-ghost:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--mt-emerald-hi);
+      outline-offset: 3px;
+    }
+
+    .tabbar {
+      height: calc(68px + env(safe-area-inset-bottom));
+      padding: 5px 5px env(safe-area-inset-bottom);
+      background: rgba(7, 11, 18, .97);
+      border-top: 1px solid rgba(52,211,153,.16);
+      box-shadow: 0 -8px 26px rgba(0,0,0,.20);
+    }
+    .tab-btn {
+      min-width: 58px;
+      min-height: 48px;
+      padding: 6px 11px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      gap: 4px;
+      transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+    }
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.85;
+      transition: transform .16s ease;
+    }
+    .tab-btn.active {
+      color: #6ee7b7;
+      border-color: rgba(52,211,153,.19);
+      background: linear-gradient(145deg, rgba(16,185,129,.17), rgba(16,185,129,.055));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .tab-btn.active svg {
+      filter: drop-shadow(0 0 5px rgba(52,211,153,.32));
+      transform: translateY(-1px);
+    }
+
+    .sheet-panel {
+      border-color: rgba(52,211,153,.18);
+      box-shadow: 0 -12px 40px rgba(0,0,0,.24);
+    }
+    .sheet-item { border-radius: 13px; }
+    .gg-mascot-sm, .gg-mascot-md, .gg-mascot-lg {
+      object-fit: contain;
+    }
+
+    body.light-theme .topbar { background: rgba(248,250,252,.96); }
+    body.light-theme .top-pill {
+      background: linear-gradient(180deg, #fff, #f1f5f9);
+      border-color: rgba(15,23,42,.10);
+    }
+    body.light-theme .tool-tile {
+      background: linear-gradient(150deg, #fff, #f1f5f9);
+      border-color: rgba(5,150,105,.18);
+      box-shadow: 0 5px 16px rgba(15,23,42,.055), inset 0 1px 0 #fff;
+    }
+    body.light-theme .tool-ico {
+      background: linear-gradient(145deg, rgba(16,185,129,.13), #f8fafc) !important;
+    }
+    body.light-theme .tabbar {
+      background: rgba(255,255,255,.97);
+      border-top-color: rgba(5,150,105,.16);
+      box-shadow: 0 -8px 26px rgba(15,23,42,.07);
+    }
+    body.light-theme .tab-btn.active {
+      color: #047857;
+      background: linear-gradient(145deg, rgba(16,185,129,.13), rgba(16,185,129,.045));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool-tile, .tab-btn, .tab-btn svg, .btn-spin-main, .btn-em, .btn-gold-top, .btn-cyan, .btn-ghost {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
